@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-background: #FAF7F4;
+  --color-text-base: #3D2A30;
+  --color-text-muted: #A08890;
+  --color-accent: #C8A0A8;
+  --color-accent-strong: #8B5E6A;
+  --color-ai-bubble: #FFF0F3;
+  --color-user-bubble: #FFFFFF;
+  --color-plum-light: #C8A0A8;
+  --color-plum-deep: #8B5E6A;
+
+  /* Fonts */
+  --font-serif: "Noto Serif SC", serif;
+  --font-sans: "Noto Sans SC", sans-serif;
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Shadows */
+  --shadow-soft: 0 2px 16px rgba(139, 94, 106, 0.08);
+  --shadow-card: 0 4px 32px rgba(139, 94, 106, 0.12);
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  background-color: #FAF7F4;
+  color: #3D2A30;
+  font-family: "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8A0A8;
+  border-radius: 2px;
+}
+
+/* Typing indicator animation */
+@keyframes typing-dot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+.typing-dot {
+  animation: typing-dot 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Stream cursor blink */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.stream-cursor::after {
+  content: '▋';
+  animation: cursor-blink 0.7s infinite;
+  color: #C8A0A8;
+  font-size: 0.8em;
+}
